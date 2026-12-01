@@ -355,6 +355,8 @@ open(sys.argv[10],"w").write("\n".join(lines)+"\n")
 print("\n".join(lines[3:6]))
 PY
   [[ "$INS" -gt 0 ]] && "$DERUSH_PY" -I "$D/collage.py" cuts "$RUSHS" "$STEM" >> "$OUT/cuts.md"
+  local NV; NV=$("$DERUSH_PY" -I "$D/plages_vides.py" "$W/aligned.json" "$W/keep.json" 2>&1 >> "$OUT/cuts.md") || NV=0  # lecture seule : un échec ne casse pas le rendu
+  [[ "$NV" =~ ^[0-9]+$ && "$NV" -gt 0 ]] && log "plages gardées sans mot : $NV (voir cuts.md, rien coupé)"
   log "rapport : $OUT/cuts.md (relire la section diff, remplir Sujet)"
   if [[ "$KIND" == video ]]; then cmd_fcpxml; cmd_apercu; fi
 }
